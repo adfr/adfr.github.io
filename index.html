@@ -6,290 +6,207 @@
   <title>Adrien Chenailler | Data Science, ML & AI</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
-    
+
     * {
       box-sizing: border-box;
     }
-    
+
     body {
       font-family: 'JetBrains Mono', 'Courier New', monospace;
-      background: #0a0a0a;
-      color: #ffffff;
+      background: #000;
+      color: #fff;
       margin: 0;
       padding: 0;
-      overflow-x: hidden;
       min-height: 100vh;
-      position: relative;
+      line-height: 1.6;
     }
-    
-    body::before {
-      content: "";
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: 
-        repeating-linear-gradient(
-          0deg,
-          transparent,
-          transparent 2px,
-          rgba(255, 255, 255, 0.03) 2px,
-          rgba(255, 255, 255, 0.03) 4px
-        );
-      pointer-events: none;
-      z-index: 1;
-    }
-    
+
     .terminal-container {
       max-width: 800px;
       margin: 40px auto;
-      background: #0f0f0f;
-      border: 2px solid #ffffff;
-      border-radius: 8px;
-      box-shadow: 
-        0 0 10px rgba(255, 255, 255, 0.2),
-        inset 0 0 10px rgba(255, 255, 255, 0.05);
-      padding: 0;
+      background: #000;
+      border: 1px solid #333;
       position: relative;
-      z-index: 2;
-      animation: terminalGlow 2s ease-in-out infinite alternate;
     }
-    
-    @keyframes terminalGlow {
-      from { box-shadow: 0 0 10px rgba(255, 255, 255, 0.2), inset 0 0 10px rgba(255, 255, 255, 0.05); }
-      to { box-shadow: 0 0 15px rgba(255, 255, 255, 0.3), inset 0 0 12px rgba(255, 255, 255, 0.1); }
-    }
-    
+
     .terminal-header {
-      background: #1a1a1a;
-      padding: 8px 16px;
-      border-bottom: 1px solid #ffffff;
+      background: #111;
+      padding: 10px 16px;
+      border-bottom: 1px solid #333;
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    
+
     .terminal-button {
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      display: inline-block;
+      background: #333;
+      border: 1px solid #555;
     }
-    
-    .close { background: #ff5f56; }
-    .minimize { background: #ffbd2e; }
-    .maximize { background: #27c93f; }
-    
+
     .terminal-title {
       flex: 1;
       text-align: center;
-      font-size: 0.9em;
-      color: #ffffff;
-      opacity: 0.8;
+      font-size: 0.85em;
+      color: #666;
     }
-    
+
     .terminal-content {
       padding: 30px;
       min-height: 500px;
     }
-    
-    .typing-effect {
-      overflow: hidden;
-      white-space: nowrap;
-      animation: typing 0.5s steps(40, end);
-    }
-    
-    @keyframes typing {
-      from { width: 0 }
-      to { width: 100% }
-    }
-    
+
     .prompt {
-      color: #ffffff;
-      margin: 20px 0 10px 0;
+      color: #888;
+      margin: 25px 0 8px 0;
       opacity: 0;
-      animation: fadeIn 0.5s forwards;
+      animation: fadeIn 0.3s forwards;
     }
-    
+
     .prompt::before {
       content: "$ ";
-      color: #ffffff;
-      font-weight: bold;
+      color: #fff;
     }
-    
+
     @keyframes fadeIn {
       to { opacity: 1; }
     }
-    
+
     h1 {
-      color: #ffffff;
-      margin: 0 0 10px 0;
-      font-size: 2em;
-      text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
-      animation: glitch 2s infinite;
-      position: relative;
+      color: #fff;
+      margin: 0 0 8px 0;
+      font-size: 1.8em;
+      font-weight: 700;
+      letter-spacing: -0.5px;
     }
-    
-    @keyframes glitch {
-      0%, 100% { text-shadow: 0 0 5px rgba(255, 255, 255, 0.3); }
-      20% { text-shadow: 2px 0 5px rgba(255, 255, 255, 0.3), -2px 0 5px rgba(255, 0, 0, 0.3); }
-      40% { text-shadow: -2px 0 5px rgba(255, 255, 255, 0.3), 2px 0 5px rgba(0, 255, 255, 0.3); }
-    }
-    
+
     .subtitle {
-      color: #ffffff;
-      opacity: 0.8;
-      font-size: 1.1em;
+      color: #888;
+      font-size: 1em;
       margin-bottom: 20px;
     }
-    
+
     .output {
-      color: #ffffff;
-      opacity: 0.9;
-      line-height: 1.6;
+      color: #ccc;
       margin: 10px 0;
     }
-    
+
+    .output em {
+      color: #fff;
+      font-style: normal;
+      border-left: 2px solid #444;
+      padding-left: 12px;
+      display: block;
+      margin-top: 15px;
+    }
+
     .links {
-      margin: 20px 0;
+      margin: 15px 0;
     }
-    
+
     .links a {
-      color: #00ffff;
+      color: #fff;
       text-decoration: none;
-      margin-right: 20px;
-      position: relative;
-      transition: all 0.3s;
-      display: inline-block;
+      margin-right: 25px;
+      transition: opacity 0.2s;
     }
-    
+
     .links a::before {
       content: "[";
-      color: #ffffff;
-      margin-right: 2px;
+      color: #555;
     }
-    
+
     .links a::after {
       content: "]";
-      color: #ffffff;
-      margin-left: 2px;
+      color: #555;
     }
-    
+
     .links a:hover {
-      color: #ffffff;
-      text-shadow: 0 0 5px rgba(0, 255, 255, 0.4);
-      transform: translateX(5px);
+      opacity: 0.7;
     }
-    
+
     .section-divider {
-      color: #ffffff;
-      margin: 30px 0;
-      text-align: center;
-      opacity: 0.5;
+      border: none;
+      border-top: 1px solid #222;
+      margin: 35px 0;
     }
-    
-    .section-divider::before,
-    .section-divider::after {
-      content: "==========";
-    }
-    
+
     h2 {
-      color: #ffffff;
+      color: #fff;
       margin: 20px 0 15px 0;
-      text-shadow: 0 0 3px rgba(255, 255, 255, 0.2);
-    }
-    
-    h2::before {
-      content: "## ";
-      opacity: 0.5;
-    }
-    
-    .repo-item {
-      margin: 20px 0;
-      padding: 15px;
-      border: 1px solid #ffffff;
-      background: rgba(255, 255, 255, 0.05);
-      transition: all 0.3s;
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .repo-item::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-      transition: left 0.5s;
-    }
-    
-    .repo-item:hover {
-      background: rgba(255, 255, 255, 0.1);
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
-      transform: translateX(5px);
-    }
-    
-    .repo-item:hover::before {
-      left: 100%;
-    }
-    
-    .repo-link {
-      color: #00ffff;
-      text-decoration: none;
-      font-weight: bold;
       font-size: 1.1em;
+      font-weight: 700;
     }
-    
+
+    h2::before {
+      content: "# ";
+      color: #555;
+    }
+
+    .repo-item {
+      margin: 15px 0;
+      padding: 15px;
+      border: 1px solid #222;
+      background: #0a0a0a;
+      transition: border-color 0.2s;
+    }
+
+    .repo-item:hover {
+      border-color: #444;
+    }
+
+    .repo-link {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
     .repo-link:hover {
-      color: #ffffff;
-      text-shadow: 0 0 5px rgba(0, 255, 255, 0.4);
+      text-decoration: underline;
     }
-    
+
     .repo-description {
-      color: #ffffff;
-      opacity: 0.8;
-      margin-top: 5px;
+      color: #888;
+      margin-top: 8px;
       font-size: 0.9em;
     }
-    
+
     .cursor {
       display: inline-block;
-      width: 10px;
-      height: 20px;
-      background: #ffffff;
+      width: 8px;
+      height: 16px;
+      background: #fff;
       animation: blink 1s infinite;
       vertical-align: text-bottom;
+      margin-left: 2px;
     }
-    
+
     @keyframes blink {
       0%, 50% { opacity: 1; }
       51%, 100% { opacity: 0; }
     }
-    
-    .loading-dots::after {
-      content: "...";
-      animation: dots 1.5s steps(4, end) infinite;
+
+    .footer {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #222;
+      color: #444;
+      font-size: 0.85em;
     }
-    
-    @keyframes dots {
-      0%, 20% { content: ""; }
-      40% { content: "."; }
-      60% { content: ".."; }
-      80%, 100% { content: "..."; }
-    }
-    
+
     @media (max-width: 600px) {
       .terminal-container {
-        margin: 20px 10px;
+        margin: 0;
+        border: none;
+        border-bottom: 1px solid #333;
       }
       .terminal-content {
         padding: 20px;
       }
       h1 {
-        font-size: 1.5em;
+        font-size: 1.4em;
       }
     }
   </style>
@@ -297,83 +214,76 @@
 <body>
   <div class="terminal-container">
     <div class="terminal-header">
-      <span class="terminal-button close"></span>
-      <span class="terminal-button minimize"></span>
-      <span class="terminal-button maximize"></span>
-      <span class="terminal-title">adrienchenailler@terminal ~ Portfolio</span>
+      <span class="terminal-button"></span>
+      <span class="terminal-button"></span>
+      <span class="terminal-button"></span>
+      <span class="terminal-title">adrienchenailler@terminal</span>
     </div>
-    
+
     <div class="terminal-content">
-      <div class="prompt" style="animation-delay: 0.5s">whoami</div>
+      <div class="prompt" style="animation-delay: 0.2s">whoami</div>
       <h1>Adrien Chenailler</h1>
-      <div class="subtitle typing-effect">Building Data Science, Machine Learning & AI Solutions</div>
-      
-      <div class="prompt" style="animation-delay: 1s">cat about.txt</div>
-      <div class="output" style="animation-delay: 1.2s">
-        Data science leader with experience in building and scaling AI, ML, and data-driven solutions across industries. 
-        Passionate about innovation, problem-solving, and mentoring the next generation of engineers and data scientists. 
-        Formerly at Twitter and Gojek, currently based in Singapore.<br><br>
-        <em style="color: #00ffff;">"Looking forward to the impact you will bring!"</em>
+      <div class="subtitle">Data Science, Machine Learning & AI</div>
+
+      <div class="prompt" style="animation-delay: 0.4s">cat about.txt</div>
+      <div class="output">
+        Data science leader with experience building and scaling AI, ML, and data-driven solutions across industries.
+        Passionate about innovation, problem-solving, and mentoring engineers and data scientists.
+        Formerly at Twitter and Gojek, currently based in Singapore.
+        <em>"Looking forward to the impact you will bring!"</em>
       </div>
-      
-      <div class="prompt" style="animation-delay: 1.5s">ls -la social/</div>
-      <div class="links" style="animation-delay: 1.7s">
+
+      <div class="prompt" style="animation-delay: 0.6s">ls social/</div>
+      <div class="links">
         <a href="https://www.linkedin.com/in/adrien-chenailler/" target="_blank">LinkedIn</a>
         <a href="https://github.com/adfr" target="_blank">GitHub</a>
       </div>
-      
-      <div class="section-divider"></div>
-      
-      <div class="prompt" style="animation-delay: 2s">git log --oneline repos/</div>
-      <h2 style="animation-delay: 2.2s">Featured Repositories</h2>
-      
-      <div class="repo-item" style="animation-delay: 2.4s">
+
+      <hr class="section-divider">
+
+      <div class="prompt" style="animation-delay: 0.8s">ls repos/</div>
+      <h2>Featured Repositories</h2>
+
+      <div class="repo-item">
         <a href="https://github.com/adfr/Contextual-retrieval" target="_blank" class="repo-link">
-          > Contextual-retrieval
+          Contextual-retrieval
         </a>
         <div class="repo-description">
-          A Python project focused on advanced contextual retrieval techniques for improving information access and relevance in search and AI applications.
+          Advanced contextual retrieval techniques for improving information access and relevance in search and AI applications.
         </div>
       </div>
-      
-      <div class="repo-item" style="animation-delay: 2.6s">
+
+      <div class="repo-item">
         <a href="https://github.com/adfr/MCP_cloudera" target="_blank" class="repo-link">
-          > MCP_cloudera
+          MCP_cloudera
         </a>
         <div class="repo-description">
-          Cloudera ML Model Control Protocol (MCP): Python-based integration with Cloudera Machine Learning, enabling programmatic management of CML jobs, models, experiments, and deployments.
+          Cloudera ML Model Control Protocol: Python-based integration with Cloudera Machine Learning for managing CML jobs, models, experiments, and deployments.
         </div>
       </div>
-      
-      <div class="repo-item" style="animation-delay: 2.8s">
+
+      <div class="repo-item">
         <a href="https://github.com/adfr/credit_policy_checker" target="_blank" class="repo-link">
-          > credit_policy_checker
+          credit_policy_checker
         </a>
         <div class="repo-description">
-          A tool for analyzing and validating credit policies, helping organizations ensure compliance and optimize credit risk management strategies.
+          Tool for analyzing and validating credit policies, ensuring compliance and optimizing credit risk management.
         </div>
       </div>
-      
-      <div class="repo-item" style="animation-delay: 3s">
+
+      <div class="repo-item">
         <a href="https://github.com/adfr/ai-screening" target="_blank" class="repo-link">
-          > ai-screening
+          ai-screening
         </a>
         <div class="repo-description">
-          AI-powered screening solution that leverages machine learning to automate and enhance decision-making processes in various screening applications.
+          AI-powered screening solution leveraging machine learning to automate decision-making in screening applications.
         </div>
       </div>
-      
-      <div class="prompt" style="animation-delay: 3.2s">_<span class="cursor"></span></div>
+
+      <div class="footer">
+        <span class="prompt" style="animation-delay: 1s; margin: 0;">_</span><span class="cursor"></span>
+      </div>
     </div>
   </div>
-  
-  <script>
-    // Typing effect for dynamic elements
-    document.querySelectorAll('.prompt').forEach((el, index) => {
-      setTimeout(() => {
-        el.style.opacity = '1';
-      }, index * 500);
-    });
-  </script>
 </body>
 </html>
