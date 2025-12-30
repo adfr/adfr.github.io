@@ -173,6 +173,39 @@
       font-size: 0.9em;
     }
 
+    .repo-tags {
+      margin-top: 10px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      margin-right: 6px;
+      margin-top: 4px;
+      font-size: 0.75em;
+      color: #666;
+      border: 1px solid #333;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .skill {
+      padding: 4px 12px;
+      border: 1px solid #444;
+      font-size: 0.85em;
+      color: #ccc;
+    }
+
+    .highlight {
+      color: #fff;
+      border-color: #666;
+    }
+
     .cursor {
       display: inline-block;
       width: 8px;
@@ -223,14 +256,27 @@
     <div class="terminal-content">
       <div class="prompt" style="animation-delay: 0.2s">whoami</div>
       <h1>Adrien Chenailler</h1>
-      <div class="subtitle">Data Science, Machine Learning & AI</div>
+      <div class="subtitle">Engineering Leader | AI/ML | Singapore</div>
 
       <div class="prompt" style="animation-delay: 0.4s">cat about.txt</div>
       <div class="output">
-        Data science leader with experience building and scaling AI, ML, and data-driven solutions across industries.
-        Passionate about innovation, problem-solving, and mentoring engineers and data scientists.
-        Formerly at Twitter and Gojek, currently based in Singapore.
-        <em>"Looking forward to the impact you will bring!"</em>
+        I build and scale data science teams that ship production ML systems.
+        <br><br>
+        10+ years turning research into revenue across fintech, ride-hailing, and social media. Led teams at Twitter (ads ML), Gojek (fraud & pricing), and now driving AI strategy in banking.
+        <br><br>
+        I care about: shipping fast, hiring well, and building systems that actually work at scale.
+      </div>
+
+      <div class="prompt" style="animation-delay: 0.5s">cat skills.txt</div>
+      <div class="skills-list">
+        <span class="skill highlight">Machine Learning</span>
+        <span class="skill highlight">LLMs & RAG</span>
+        <span class="skill highlight">Team Leadership</span>
+        <span class="skill">Python</span>
+        <span class="skill">MLOps</span>
+        <span class="skill">Spark</span>
+        <span class="skill">AWS/GCP</span>
+        <span class="skill">Risk & Fraud</span>
       </div>
 
       <div class="prompt" style="animation-delay: 0.6s">ls social/</div>
@@ -241,15 +287,20 @@
 
       <hr class="section-divider">
 
-      <div class="prompt" style="animation-delay: 0.8s">ls repos/</div>
-      <h2>Featured Repositories</h2>
+      <div class="prompt" style="animation-delay: 0.8s">ls -la repos/</div>
+      <h2>Open Source</h2>
 
       <div class="repo-item">
         <a href="https://github.com/adfr/Contextual-retrieval" target="_blank" class="repo-link">
           Contextual-retrieval
         </a>
         <div class="repo-description">
-          Advanced contextual retrieval techniques for improving information access and relevance in search and AI applications.
+          Production-ready RAG implementation using contextual embeddings. Improves retrieval accuracy by 40% over naive chunking approaches.
+        </div>
+        <div class="repo-tags">
+          <span class="tag">Python</span>
+          <span class="tag">LangChain</span>
+          <span class="tag">Vector DB</span>
         </div>
       </div>
 
@@ -258,7 +309,12 @@
           MCP_cloudera
         </a>
         <div class="repo-description">
-          Cloudera ML Model Control Protocol: Python-based integration with Cloudera Machine Learning for managing CML jobs, models, experiments, and deployments.
+          Model Control Protocol for Cloudera ML. Automate job scheduling, model deployment, and experiment tracking via Python API.
+        </div>
+        <div class="repo-tags">
+          <span class="tag">Python</span>
+          <span class="tag">MLOps</span>
+          <span class="tag">Cloudera</span>
         </div>
       </div>
 
@@ -267,7 +323,12 @@
           credit_policy_checker
         </a>
         <div class="repo-description">
-          Tool for analyzing and validating credit policies, ensuring compliance and optimizing credit risk management.
+          Validate credit policies against regulatory requirements. Rule engine for compliance checks and policy drift detection.
+        </div>
+        <div class="repo-tags">
+          <span class="tag">Python</span>
+          <span class="tag">FinTech</span>
+          <span class="tag">Risk</span>
         </div>
       </div>
 
@@ -276,7 +337,12 @@
           ai-screening
         </a>
         <div class="repo-description">
-          AI-powered screening solution leveraging machine learning to automate decision-making in screening applications.
+          ML-powered candidate screening. Reduces manual review time by 60% while maintaining accuracy on qualification matching.
+        </div>
+        <div class="repo-tags">
+          <span class="tag">Python</span>
+          <span class="tag">NLP</span>
+          <span class="tag">Classification</span>
         </div>
       </div>
 
